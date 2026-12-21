@@ -676,8 +676,7 @@
           if (orderType === "دليفري") lines.push(`العنوان/الموبايل: ${address}`);
           if (orderType === "جلوس بالمحل") lines.push(`رقم الطاولة: طاولة ${tableNumber}`);
 
-          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("
-"))}`;
+          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
           window.open(url, "_blank", "noopener,noreferrer");
         });
       }
