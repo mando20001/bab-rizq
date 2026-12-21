@@ -373,4 +373,228 @@
         items: [
           { id: "pt-moz", name: "بطاطس جبنه موتزاريلا", price: 0 },
           { id: "pt-ketchup", name: "بطاطس كاتشب", price: 0 },
-          { id
+          { id: "pt-km", name: "بطاطس كاتشب ومايونيز", price: 0 },
+          { id: "pt-roomy", name: "بطاطس بالجبنه الرومي", price: 0 }
+        ]
+      },
+      {
+        category: "الإضافات والمشروبات",
+        items: [
+          { id: "a-salad", name: "سلطه خضره", price: 0 },
+          { id: "a-tahina", name: "طحينه", price: 0 },
+          { id: "a-bread", name: "عيش", price: 0 },
+          { id: "a-toum", name: "توميه", price: 0 },
+          { id: "d-water-sm", name: "مياه معدنيه صغيره", price: 0 },
+          { id: "d-water-lg", name: "مياه معدنيه كبيره", price: 0 },
+          { id: "d-pepsi", name: "كانز بيبسي", price: 0 },
+          { id: "d-7up", name: "كانز سيفن", price: 0 }
+        ]
+      }
+    ];
+
+    let activeCategory = "الكل";
+    let searchQuery = "";
+    const cart = {};
+
+    const tabsEl = document.getElementById("tabs");
+    const menuContainer = document.getElementById("menuContainer");
+    const searchInput = document.getElementById("searchInput");
+    const cartModal = document.getElementById("cartModal");
+    const deliveryFields = document.getElementById("deliveryFields");
+    const dineinFields = document.getElementById("dineinFields");
+    const customerAddressEl = document.getElementById("customerAddress");
+    const tableNumberEl = document.getElementById("tableNumber");
+    const orderErrorEl = document.getElementById("orderError");
+
+    // توليد أرقام الطاولات من 1 إلى 50
+    for (let i = 1; i <= TABLE_COUNT; i++) {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = `طاولة ${i}`;
+      tableNumberEl.appendChild(opt);
+    }
+
+    function getOrderType() {
+      const checked = document.querySelector('input[name="orderType"]:checked');
+      return checked ? checked.value : "دليفري";
+    }
+
+    function showError(msg, focusEl) {
+      orderErrorEl.textContent = msg;
+      orderErrorEl.style.display = "block";
+      if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
+    }
+
+    function clearError() {
+      orderErrorEl.textContent = "";
+      orderErrorEl.style.display = "none";
+    }
+
+    function syncOrderTypeFields() {
+      const type = getOrderType();
+      deliveryFields.style.display = type === "دليفري" ? "flex" : "none";
+      dineinFields.style.display = type === "جلوس بالمحل" ? "flex" : "none";
+      clearError();
+    }
+
+    document.querySelectorAll('input[name="orderType"]').forEach(radio => {
+      radio.addEventListener("change", syncOrderTypeFields);
+    });
+    customerAddressEl.addEventListener("input", clearError);
+    tableNumberEl.addEventListener("change", clearError);
+    syncOrderTypeFields();
+
+    function renderTabs() {
+      const categories = ["الكل", ...MENU.map(c => c.category)];
+      tabsEl.innerHTML = categories.map(cat => `
+        <button class="tab ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+      `).join("");
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = searchQuery.trim().toLowerCase();
+      const sections = MENU.filter(sec => activeCategory === "الكل" || sec.category === activeCategory)
+        .map(sec => ({
+          ...sec,
+          items: sec.items.filter(it =>
+            !q || it.name.toLowerCase().includes(q) || (it.desc && it.desc.toLowerCase().includes(q))
+          )
+        }))
+        .filter(sec => sec.items.length > 0);
+
+      menuContainer.innerHTML = sections.map(sec => `
+        <section class="category-section">
+          <h2 class="category-title">${sec.category}</h2>
+          <div class="grid">
+            ${sec.items.map(it => `
+              <div class="card">
+                <div>
+                  <h3>${it.name}</h3>
+                  ${it.desc ? `<p class="desc">${it.desc}</p>` : ""}
+                </div>
+                <div class="card-footer">
+                  <span class="price">${it.price > 0 ? it.price + " ج.م" : "حسب المنيو"}</span>
+                  <button class="add-btn" onclick="addToCart('${it.id}')">+ أضف</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("") || `<p style="text-align:center;color:var(--muted)">لا توجد أصناف مطابقة للبحث.</p>`;
+    }
+
+    function findItem(id) {
+      for (const sec of MENU) {
+        const found = sec.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    window.addToCart = function(id) {
+      const item = findItem(id);
+      if (!item) return;
+      if (!cart[id]) cart[id] = { item, qty: 0 };
+      cart[id].qty += 1;
+      updateCartBar();
+    };
+
+    window.changeQty = function(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      updateCartBar();
+      renderCartModal();
+    };
+
+    function updateCartBar() {
+      const entries = Object.values(cart);
+      const count = entries.reduce((sum, e) => sum + e.qty, 0);
+      const total = entries.reduce((sum, e) => sum + e.qty * (e.item.price || 0), 0);
+      document.getElementById("cartCount").textContent = `${count} أصناف`;
+      document.getElementById("cartTotal").textContent = `الإجمالي: ${total} ج.م`;
+    }
+
+    function renderCartModal() {
+      const entries = Object.values(cart);
+      const container = document.getElementById("cartItems");
+      if (!entries.length) {
+        container.innerHTML = `<p style="color:var(--muted);padding:12px 0;">السلة فارغة.</p>`;
+        return;
+      }
+      container.innerHTML = entries.map(({ item, qty }) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.85rem;color:var(--muted)">${item.price > 0 ? item.price * qty + " ج.م" : "حسب المنيو"}</div>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty('${item.id}', -1)">-</button>
+            <span>${qty}</span>
+            <button onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      clearError();
+      renderCartModal();
+      cartModal.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartModal.classList.remove("open"));
+    searchInput.addEventListener("input", e => { searchQuery = e.target.value; renderMenu(); });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      const entries = Object.values(cart);
+      if (!entries.length) return showError("أضف أصنافاً إلى السلة أولاً.");
+
+      const name = document.getElementById("customerName").value.trim();
+      const orderType = getOrderType();
+      const address = customerAddressEl.value.trim();
+      const tableNumber = tableNumberEl.value;
+
+      if (orderType === "دليفري" && !address) {
+        return showError("من فضلك اكتب العنوان ورقم الهاتف لإتمام طلب الدليفري.", customerAddressEl);
+      }
+      if (orderType === "جلوس بالمحل" && !tableNumber) {
+        return showError("من فضلك اختر رقم الطاولة (من 1 إلى 50) قبل إرسال الطلب.", tableNumberEl);
+      }
+
+      clearError();
+      const total = entries.reduce((sum, e) => sum + e.qty * (e.item.price || 0), 0);
+      const lines = [
+        "طلب جديد - مطعم باب رزق",
+        `العنوان: ${STORE_ADDRESS}`,
+        `نوع الطلب: ${orderType}`,
+        "-------------------"
+      ];
+
+      entries.forEach(({ item, qty }) => {
+        const linePrice = item.price > 0 ? ` (${item.price * qty} ج.م)` : "";
+        lines.push(`• ${item.name} × ${qty}${linePrice}`);
+      });
+
+      lines.push("-------------------");
+      lines.push(`الإجمالي: ${total > 0 ? total + " ج.م" : "حسب المنيو"}`);
+      if (name) lines.push(`الاسم: ${name}`);
+      if (orderType === "دليفري") lines.push(`العنوان/الموبايل: ${address}`);
+      if (orderType === "جلوس بالمحل") lines.push(`رقم الطاولة: طاولة ${tableNumber}`);
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    });
+
+    renderTabs();
+    renderMenu();
+    updateCartBar();
+  </script>
+</body>
+</html>
