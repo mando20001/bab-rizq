@@ -1,842 +1,117 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>باب رزق | أحلى كريب ومشويات وأكل بيتي على أصوله</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Cairo -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            amber: '#F59E0B',
-                            amberDark: '#D97706',
-                            red: '#DC2626',
-                            orange: '#EA580C',
-                            dark: '#18181B',
-                            charcoal: '#27272A',
-                            cream: '#FFFBEB',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            scroll-behavior: smooth;
-        }
-        /* Custom scrollbar for category tabs */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* Toast animation */
-        @keyframes slideUp {
-            from { transform: translateY(100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .toast-enter {
-            animation: slideUp 0.3s ease-out forwards;
-        }
-        /* Subtle hero pattern */
-        .hero-pattern {
-            background-color: #18181B;
-            background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px),
-                              radial-gradient(rgba(220, 38, 38, 0.08) 1px, transparent 1px);
-            background-size: 28px 28px;
-            background-position: 0 0, 14px 14px;
-        }
-    </style>
-</head>
-<body class="bg-stone-50 text-zinc-800 antialiased selection:bg-amber-500 selection:text-white">
-
-    <!-- ==================== HEADER & NAVBAR ==================== -->
-    <header class="sticky top-0 z-40 bg-zinc-900/95 backdrop-blur-md text-white shadow-lg border-b border-amber-500/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Logo -->
-                <a href="#home" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
-                    </div>
-                    <div class="flex flex-col leading-tight">
-                        <span class="text-xl sm:text-2xl font-black tracking-wide text-amber-400">باب رزق</span>
-                        <span class="text-[10px] sm:text-xs text-zinc-300 font-medium">كريب • مشويات • أكل شرقي</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-7 font-semibold text-sm">
-                    <a href="#home" class="text-zinc-200 hover:text-amber-400 transition-colors">الرئيسية</a>
-                    <a href="#menu" class="text-zinc-200 hover:text-amber-400 transition-colors">المنيو</a>
-                    <a href="#specials" class="text-zinc-200 hover:text-amber-400 transition-colors">الأكثر طلباً</a>
-                    <a href="#contact" class="text-zinc-200 hover:text-amber-400 transition-colors">تواصل معنا</a>
-                </nav>
-
-                <!-- Cart Button -->
-                <button id="open-cart-btn" class="relative flex items-center gap-2 bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-zinc-950 font-bold px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl shadow-md transition-all active:scale-95">
-                    <i class="fa-solid fa-basket-shopping text-lg"></i>
-                    <span class="hidden sm:inline text-sm">السلة</span>
-                    <span id="cart-count-badge" class="absolute -top-2 -left-2 bg-red-600 text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-zinc-900 shadow">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="home" class="hero-pattern relative overflow-hidden text-white py-16 sm:py-24 lg:py-28">
-        <!-- Decorative warm glow -->
-        <div class="absolute top-0 right-1/4 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
-                <i class="fa-solid fa-star text-amber-400"></i>
-                <span>طعم أصلي وجودة تستاهل ثقتك</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black mb-5 leading-tight">
-                مطعم <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-400 via-orange-400 to-red-500">باب رزق</span>
-            </h1>
-
-            <p class="text-lg sm:text-2xl text-zinc-300 font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
-                أحلى كريب ومشويات وأكل بيتي على أصوله.. جاهز وسخن يوصلك لحد باب البيت!
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-zinc-950 font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-amber-600/20 transition-all active:scale-95">
-                    <i class="fa-solid fa-utensils"></i>
-                    تصفح المنيو
-                </a>
-                <button onclick="openCart()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-600 font-bold text-base sm:text-lg px-8 py-4 rounded-2xl transition-all active:scale-95">
-                    <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
-                    اطلب الآن
-                </button>
-            </div>
-
-            <!-- Highlights Bar -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-14 pt-8 border-t border-zinc-800/80 text-center">
-                <div class="p-3 rounded-xl bg-zinc-800/40">
-                    <i class="fa-solid fa-fire text-amber-400 text-2xl mb-2"></i>
-                    <p class="font-bold text-sm text-white">كريبات مخصوصة</p>
-                    <p class="text-xs text-zinc-400 mt-0.5">حشوات غنية وطازة</p>
-                </div>
-                <div class="p-3 rounded-xl bg-zinc-800/40">
-                    <i class="fa-solid fa-drumstick-bite text-orange-400 text-2xl mb-2"></i>
-                    <p class="font-bold text-sm text-white">مشويات ع الفحم</p>
-                    <p class="text-xs text-zinc-400 mt-0.5">كفتة وشيش وطرب</p>
-                </div>
-                <div class="p-3 rounded-xl bg-zinc-800/40">
-                    <i class="fa-solid fa-motorcycle text-red-400 text-2xl mb-2"></i>
-                    <p class="font-bold text-sm text-white">توصيل سريع</p>
-                    <p class="text-xs text-zinc-400 mt-0.5">أكلك يوصلك سخن</p>
-                </div>
-                <div class="p-3 rounded-xl bg-zinc-800/40">
-                    <i class="fa-solid fa-hand-holding-dollar text-green-400 text-2xl mb-2"></i>
-                    <p class="font-bold text-sm text-white">أسعار على قد الإيد</p>
-                    <p class="text-xs text-zinc-400 mt-0.5">أفضل قيمة مقابل سعر</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SPECIALS HIGHLIGHT ==================== -->
-    <section id="specials" class="py-10 bg-amber-50 border-b border-amber-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between mb-6">
-                <div class="flex items-center gap-3">
-                    <span class="w-2 h-8 bg-gradient-to-b from-amber-500 to-red-600 rounded-full"></span>
-                    <h2 class="text-2xl font-extrabold text-zinc-900">اختراعات باب رزق المخصوصة</h2>
-                </div>
-                <a href="#menu" onclick="selectCategory('crepes_special')" class="text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
-                    عرض الكل <i class="fa-solid fa-arrow-left text-xs"></i>
-                </a>
-            </div>
-            <div id="specials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== INTERACTIVE MENU SECTION ==================== -->
-    <section id="menu" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Title -->
-        <div class="text-center mb-10">
-            <span class="text-orange-600 font-bold text-sm tracking-wider uppercase">قائمة الطعام</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-zinc-900 mt-1 mb-3">منيو باب رزق الكامل</h2>
-            <p class="text-zinc-600 max-w-xl mx-auto">اختار أكلك المفضل، ضيفه للسلة، وابعت طلبك على واتساب في ثواني!</p>
-        </div>
-
-        <!-- Search Bar -->
-        <div class="max-w-xl mx-auto mb-8 relative">
-            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400"></i>
-            <input 
-                type="text" 
-                id="search-input" 
-                placeholder="ابحث عن صنف... (مثلاً: كريب زنجر، كفتة، حواوشي، بطاطس)" 
-                class="w-full pr-12 pl-4 py-3.5 rounded-2xl bg-white border border-stone-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-zinc-800 font-medium transition-all"
-            >
-            <button id="clear-search" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-red-500 p-1">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-        </div>
-
-        <!-- Category Filter Tabs -->
-        <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
-            <!-- Populated dynamically via JS -->
-        </div>
-
-        <!-- Menu Items Container -->
-        <div id="menu-container" class="space-y-12">
-            <!-- Populated dynamically via JS -->
-        </div>
-
-        <!-- Empty Search State -->
-        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200 shadow-sm">
-            <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-4 text-zinc-400">
-                <i class="fa-solid fa-face-frown text-3xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-zinc-800 mb-2">مش لاقيين الصنف ده</h3>
-            <p class="text-zinc-500 mb-5">جرب تبحث بكلمة تانية أو اختار قسم من الأقسام فوق.</p>
-            <button onclick="resetFilters()" class="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold px-6 py-2.5 rounded-xl transition-colors">
-                عرض كل المنيو
-            </button>
-        </div>
-    </section>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer id="contact" class="bg-zinc-900 text-zinc-300 pt-14 pb-8 border-t-4 border-amber-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-zinc-800">
-                <!-- About -->
-                <div>
-                    <div class="flex items-center gap-2.5 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center">
-                            <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
-                        </div>
-                        <span class="text-2xl font-black text-amber-400">باب رزق</span>
-                    </div>
-                    <p class="text-zinc-400 leading-relaxed text-sm mb-5">
-                        مطعم باب رزق للأكلات السريعة، الكريبات المخصوصة، المشويات على الفحم، والكبدة والسجق. بنقدملك طعم يفتح النفس وجودة عالية كل يوم.
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <a href="#" aria-label="فيسبوك" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="#" aria-label="إنستجرام" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-pink-600 text-white flex items-center justify-center transition-colors">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="#" id="footer-whatsapp-link" aria-label="واتساب" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-green-600 text-white flex items-center justify-center transition-colors">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Working Hours -->
-                <div>
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-regular fa-clock text-amber-400"></i> مواعيد العمل
-                    </h3>
-                    <ul class="space-y-2.5 text-sm text-zinc-400">
-                        <li class="flex justify-between">
-                            <span>يومياً من السبت للخميس:</span>
-                            <span class="text-white font-semibold">12 ظهراً - 2 بعد منتصف الليل</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span>يوم الجمعة:</span>
-                            <span class="text-white font-semibold">2 ظهراً - 3 بعد منتصف الليل</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Contact Info -->
-                <div>
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-location-dot text-red-500"></i> العنوان والتواصل
-                    </h3>
-                    <ul class="space-y-3 text-sm text-zinc-400">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-map-pin text-amber-400 mt-1"></i>
-                            <span>اكتب عنوان المحل بالتفصيل هنا (الشارع - المنطقة - المدينة)</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-phone text-amber-400"></i>
-                            <span dir="ltr" class="font-bold text-white">0100 000 0000</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
-                            <span dir="ltr" class="font-bold text-white">0100 000 0000</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-6 text-center text-xs sm:text-sm text-zinc-500">
-                <p>© 2026 مطعم <span class="text-amber-400 font-bold">باب رزق</span>. جميع الحقوق محفوظة.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== FLOATING CART BUTTON (MOBILE) ==================== -->
-    <button id="floating-cart-btn" onclick="openCart()" class="fixed bottom-5 left-5 z-30 md:hidden bg-zinc-900 text-white border-2 border-amber-500 shadow-2xl rounded-full px-5 py-3 flex items-center gap-2.5 active:scale-95 transition-transform">
-        <i class="fa-solid fa-basket-shopping text-amber-400 text-lg"></i>
-        <span class="font-bold text-sm">السلة</span>
-        <span id="floating-cart-total" class="bg-amber-500 text-zinc-950 font-extrabold text-xs px-2 py-0.5 rounded-full">0 ج.م</span>
-    </button>
-
-    <!-- ==================== SHOPPING CART DRAWER ==================== -->
-    <div id="cart-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity opacity-0" onclick="closeCart()"></div>
-
-    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full sm:w-[440px] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Drawer Header -->
-        <div class="bg-zinc-900 text-white px-5 py-4 flex items-center justify-between border-b border-amber-500/30">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-bag-shopping text-amber-400 text-xl"></i>
-                <h2 class="text-lg font-extrabold">سلة طلباتك</h2>
-                <span id="drawer-item-count" class="bg-amber-500 text-zinc-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
-            </div>
-            <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-        </div>
-
-        <!-- Drawer Scrollable Body -->
-        <div class="flex-1 overflow-y-auto p-5 space-y-5 bg-stone-50">
-            <!-- Cart Items List -->
-            <div id="cart-items-list" class="space-y-3">
-                <!-- Populated dynamically -->
-            </div>
-
-            <!-- Empty Cart State -->
-            <div id="cart-empty-state" class="text-center py-12">
-                <div class="w-20 h-20 bg-stone-200/70 rounded-full flex items-center justify-center mx-auto mb-4 text-zinc-400">
-                    <i class="fa-solid fa-cart-shopping text-3xl"></i>
-                </div>
-                <h3 class="font-bold text-lg text-zinc-700 mb-1">السلة فاضية!</h3>
-                <p class="text-sm text-zinc-500 mb-5">اختار وجباتك من المنيو واضغط "+ أضف للسلة"</p>
-                <button onclick="closeCart()" class="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold px-6 py-2.5 rounded-xl text-sm transition-colors">
-                    تصفح المنيو
-                </button>
-            </div>
-
-            <!-- Checkout Form (Shown when cart has items) -->
-            <form id="checkout-form" class="hidden bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-3">
-                <h3 class="font-extrabold text-zinc-900 text-sm flex items-center gap-2 pb-2 border-b border-stone-100">
-                    <i class="fa-solid fa-user-pen text-orange-500"></i> بيانات التوصيل
-                </h3>
-                <div>
-                    <label class="block text-xs font-bold text-zinc-600 mb-1">الاسم <span class="text-red-500">*</span></label>
-                    <input type="text" id="cust-name" required placeholder="مثال: أحمد محمد" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-zinc-600 mb-1">رقم الهاتف <span class="text-red-500">*</span></label>
-                    <input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" dir="ltr" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-zinc-600 mb-1">العنوان بالتفصيل <span class="text-red-500">*</span></label>
-                    <input type="text" id="cust-address" required placeholder="المنطقة - الشارع - رقم العمارة والشقة" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-zinc-600 mb-1">ملاحظات إضافية (اختياري)</label>
-                    <textarea id="cust-notes" rows="2" placeholder="مثال: بدون شطة / زيادة تومية / رن الجرس" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"></textarea>
-                </div>
-            </form>
-        </div>
-
-        <!-- Drawer Footer -->
-        <div id="cart-footer" class="hidden bg-white p-5 border-t border-stone-200 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] space-y-3">
-            <div class="flex items-center justify-between text-base font-extrabold text-zinc-900">
-                <span>الإجمالي:</span>
-                <span id="cart-total-price" class="text-xl text-red-600">0 ج.م</span>
-            </div>
-            <p class="text-[11px] text-zinc-500">* الإجمالي لا يشمل رسوم التوصيل (تُحدد حسب المنطقة عند التأكيد).</p>
-            <button onclick="sendWhatsAppOrder()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95">
-                <i class="fa-brands fa-whatsapp text-2xl"></i>
-                إرسال الطلب عبر واتساب
-            </button>
-            <button onclick="clearCart()" class="w-full text-xs text-zinc-500 hover:text-red-600 font-bold py-1 transition-colors">
-                إفراغ السلة
-            </button>
-        </div>
-    </aside>
-
-    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script>
-        /**
-         * ======================================================================
-         * إعدادات صاحب المطعم (سهلة التعديل)
-         * ======================================================================
-         * غيّر رقم الواتساب هنا بالصيغة الدولية بدون علامة + (مثال لمصر: 201012345678)
-         */
-        const RESTAURANT_CONFIG = {
-            name: "باب رزق",
-            whatsappNumber: "201000000000", // <-- ضع رقم الواتساب الخاص بالمحل هنا
-            currency: "ج.م"
-        };
-
-        /**
-         * ======================================================================
-         * بيانات الأقسام والمنيو الكامل (يمكنك تعديل الأسعار بسهولة من هنا)
-         * ======================================================================
-         */
-        const CATEGORIES = [
-            { id: 'all', name: 'الكل', icon: 'fa-border-all' },
-            { id: 'crepes_cheese', name: 'كريبات البطاطس والجبن', icon: 'fa-cheese' },
-            { id: 'crepes_chicken', name: 'كريبات الفراخ', icon: 'fa-drumstick-bite' },
-            { id: 'crepes_meat', name: 'كريبات اللحوم', icon: 'fa-bacon' },
-            { id: 'crepes_special', name: 'كريبات الميكس والمخصوص', icon: 'fa-crown' },
-            { id: 'burger_hawawshi', name: 'البرجر والحواوشي', icon: 'fa-burger' },
-            { id: 'grills', name: 'المشويات', icon: 'fa-fire' },
-            { id: 'meals', name: 'الوجبات', icon: 'fa-plate-wheat' },
-            { id: 'pasta', name: 'المكرونات', icon: 'fa-bowl-food' },
-            { id: 'liver_sausage', name: 'كبدة وسجق', icon: 'fa-hotdog' },
-            { id: 'batatsiko', name: 'بطاطسيكو', icon: 'fa-wheat-awn' },
-            { id: 'extras', name: 'الإضافات والمشروبات', icon: 'fa-bottle-water' },
-        ];
-
-        const MENU_ITEMS = [
-            // 1. كريبات البطاطس والجبن
-            { id: 101, category: 'crepes_cheese', name: 'كريب بطاطس', price: 40, desc: 'بطاطس مقرمشة مع صوصات وجبنة موتزاريلا' },
-            { id: 102, category: 'crepes_cheese', name: 'كريب مكس جبن', price: 55, desc: 'تشكيلة غنية من الجبن الموتزاريلا والشيدر والرومي' },
-
-            // 2. كريبات الفراخ
-            { id: 201, category: 'crepes_chicken', name: 'كريب فراخ', price: 65, desc: 'قطع فراخ متبلة مشوية مع الجبنة والصوصات' },
-            { id: 202, category: 'crepes_chicken', name: 'كريب فراخ بانيه', price: 65, desc: 'قطع بانيه مقرمشة مع بطاطس وجبنة موتزاريلا' },
-            { id: 203, category: 'crepes_chicken', name: 'كريب استربس أطياب', price: 75, desc: 'قطع استربس أطياب الأصلي مع جبن وصوصات' },
-            { id: 204, category: 'crepes_chicken', name: 'كريب زنجر فريش', price: 75, desc: 'فراخ زنجر حارة مقرمشة مع خس وجبنة' },
-            { id: 205, category: 'crepes_chicken', name: 'كريب كرسبي فريش', price: 75, desc: 'فراخ كرسبي طازجة ومقرمشة مع صوص شيدر' },
-            { id: 206, category: 'crepes_chicken', name: 'كريب شاورما جريل', price: 75, desc: 'شاورما فراخ على الجريل بتتبيلة باب رزق الخاصة' },
-            { id: 207, category: 'crepes_chicken', name: 'كريب شيش طاووق', price: 75, desc: 'قطع شيش طاووق مشوية مع فلفل وألوان وجبنة' },
-            { id: 208, category: 'crepes_chicken', name: 'كريب فاهيتا فراخ', price: 75, desc: 'فاهيتا فراخ مع فلفل وبصل مكرمل وجبن' },
-
-            // 3. كريبات اللحوم
-            { id: 301, category: 'crepes_meat', name: 'كريب كفتة', price: 75, desc: 'كفتة مشوية على الفحم مع طحينة وجبنة موتزاريلا' },
-            { id: 302, category: 'crepes_meat', name: 'كريب سوسيس', price: 60, desc: 'شرائح سوسيس مع صوصات وجبنة موتزاريلا' },
-            { id: 303, category: 'crepes_meat', name: 'كريب برجر', price: 70, desc: 'برجر لحم مشوي مع شيدر وخس وكاتشب ومايونيز' },
-            { id: 304, category: 'crepes_meat', name: 'كريب سجق', price: 70, desc: 'سجق شرقي متبل مع فلفل وطماطم وجبن' },
-
-            // 4. كريبات الميكس والمخصوص
-            { id: 401, category: 'crepes_special', name: 'كريب ميكس', price: 90, desc: 'تشكيلة رائعة من اللحوم والفراخ مع الجبنة السايحة', featured: false },
-            { id: 402, category: 'crepes_special', name: 'كريب أنتبايوتك', price: 110, desc: 'فراخ كرسبي – تركي – استيكس – شيدر', featured: true, badge: 'الأكثر طلباً' },
-            { id: 403, category: 'crepes_special', name: 'كريب بيو', price: 120, desc: 'قطع كرسبي – كفتة – سلامي – شيدر – كوردن بلو', featured: true, badge: 'اختراع باب رزق' },
-            { id: 404, category: 'crepes_special', name: 'كريب Monky', price: 105, desc: 'استربس أطياب – كفتة – سلامي – شيدر', featured: true, badge: 'مميز' },
-
-            // 5. البرجر والحواوشي
-            { id: 501, category: 'burger_hawawshi', name: 'برجر سادة', price: 50, desc: 'ساندوتش برجر مشوي مع خس وطماطم وصوصات' },
-            { id: 502, category: 'burger_hawawshi', name: 'برجر جبنة', price: 60, desc: 'برجر مشوي مع شريحة جبنة شيدر سايحة' },
-            { id: 503, category: 'burger_hawawshi', name: 'حواوشي سادة', price: 45, desc: 'عيش بلدي مقرمش محشو لحمة مفرومة متبلة' },
-            { id: 504, category: 'burger_hawawshi', name: 'حواوشي جبنة', price: 55, desc: 'حواوشي باب رزق مع طبقة جبنة موتزاريلا سايحة' },
-            { id: 505, category: 'burger_hawawshi', name: 'حواوشي مخصوص', price: 70, desc: 'حواوشي دبل لحمة مع مكس جبن وفلفل حامي/بارد' },
-
-            // 6. المشويات
-            { id: 601, category: 'grills', name: 'فراخ شيش', price: 120, desc: 'شيش طاووق مشوي على الفحم بتتبيلة مميزة (يُقدم مع عيش وسلطة وطحينة)' },
-            { id: 602, category: 'grills', name: 'كفتة', price: 130, desc: 'كفتة مشوية على الفحم طازجة (يُقدم مع عيش وسلطة وطحينة)' },
-            { id: 603, category: 'grills', name: 'طرب', price: 150, desc: 'طرب ضاني مشوي على الفحم على أصوله' },
-
-            // 7. الوجبات
-            { id: 701, category: 'meals', name: 'وجبة فراخ ربع', price: 95, desc: 'ربع فرخة مشوية + أرز بسمتي/خلطة + سلطة + طحينة + عيش' },
-            { id: 702, category: 'meals', name: 'وجبة كفتة ربع', price: 105, desc: 'ربع كيلو كفتة مشوية + أرز + سلطة + طحينة + عيش' },
-
-            // 8. المكرونات
-            { id: 801, category: 'pasta', name: 'مكرونة بالكبدة', price: 55, desc: 'مكرونة بالصلصة الحمراء المتبلة مع كبدة اسكندراني' },
-            { id: 802, category: 'pasta', name: 'مكرونة بالسجق', price: 55, desc: 'مكرونة بالصلصة الغنية مع سجق شرقي' },
-            { id: 803, category: 'pasta', name: 'مكرونة سادة', price: 30, desc: 'مكرونة بصلصة الطماطم البيتي المتبلة' },
-            { id: 804, category: 'pasta', name: 'مكرونة باللحمة المفرومة', price: 60, desc: 'طاجن مكرونة بالصلصة واللحمة المفرومة المتبلة' },
-
-            // 9. كبدة وسجق
-            { id: 901, category: 'liver_sausage', name: 'كبدة عيش بلدي', price: 25, desc: 'كبدة اسكندراني طازجة في عيش بلدي سخن' },
-            { id: 902, category: 'liver_sausage', name: 'كبدة عيش فينو', price: 20, desc: 'ساندوتش كبدة اسكندراني في عيش فينو طازة' },
-            { id: 903, category: 'liver_sausage', name: 'سجق عيش بلدي', price: 25, desc: 'سجق شرقي متبل في عيش بلدي' },
-            { id: 904, category: 'liver_sausage', name: 'سجق عيش فينو', price: 20, desc: 'ساندوتش سجق شرقي في عيش فينو طازة' },
-
-            // 10. بطاطسيكو
-            { id: 1001, category: 'batatsiko', name: 'بطاطس جبنة موتزاريلا', price: 35, desc: 'باكت بطاطس مقرمشة مغطاة بالجبنة الموتزاريلا السايحة' },
-            { id: 1002, category: 'batatsiko', name: 'بطاطس كاتشب', price: 25, desc: 'باكت بطاطس مقرمشة مع كاتشب' },
-            { id: 1003, category: 'batatsiko', name: 'بطاطس كاتشب ومايونيز', price: 30, desc: 'باكت بطاطس مقرمشة مع كاتشب ومايونيز' },
-            { id: 1004, category: 'batatsiko', name: 'بطاطس بالجبنة الرومي', price: 40, desc: 'باكت بطاطس مقرمشة مع جبنة رومي مبشورة سايحة' },
-
-            // 11. الإضافات والمشروبات
-            { id: 1101, category: 'extras', name: 'سلطة خضرة', price: 10, desc: 'سلطة خضراء بلدي طازجة' },
-            { id: 1102, category: 'extras', name: 'طحينة', price: 10, desc: 'سلطة طحينة بالكمون والليمون' },
-            { id: 1103, category: 'extras', name: 'عيش', price: 5, desc: 'عيش بلدي أو شامي طازج' },
-            { id: 1104, category: 'extras', name: 'تومية', price: 10, desc: 'تومية كريمي غنية' },
-            { id: 1105, category: 'extras', name: 'مياه معدنية صغيرة', price: 10, desc: 'زجاجة مياه معدنية باردة صغيرة' },
-            { id: 1106, category: 'extras', name: 'مياه معدنية كبيرة', price: 15, desc: 'زجاجة مياه معدنية باردة كبيرة' },
-            { id: 1107, category: 'extras', name: 'كانز بيبسي', price: 20, desc: 'مشروب غازي بارد' },
-            { id: 1108, category: 'extras', name: 'كانز سيفن', price: 20, desc: 'مشروب غازي بارد' },
-        ];
-
-        // حالة التطبيق
-        let activeCategory = 'all';
-        let searchQuery = '';
-        let cart = [];
-
-        // تحميل السلة من localStorage إن وجدت
-        try {
-            const savedCart = localStorage.getItem('bab_rizq_cart');
-            if (savedCart) cart = JSON.parse(savedCart);
-        } catch (e) {
-            cart = [];
-        }
-
-        // تحديث رابط واتساب في الفوتر
-        document.getElementById('footer-whatsapp-link').href = `https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}`;
-
-        // ==================== RENDER FUNCTIONS ====================
-
-        function renderSpecials() {
-            const container = document.getElementById('specials-grid');
-            const featuredItems = MENU_ITEMS.filter(item => item.featured);
-            container.innerHTML = featuredItems.map(item => `
-                <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden group">
-                    <div class="absolute top-3 left-3 bg-gradient-to-l from-red-600 to-orange-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
-                        ${item.badge || 'مميز'}
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-black text-zinc-900 mb-1.5 pl-20">${item.name}</h3>
-                        <p class="text-sm text-zinc-600 leading-relaxed mb-4">${item.desc}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-stone-100">
-                        <span class="text-xl font-black text-red-600">${item.price} <span class="text-xs font-bold text-zinc-500">${RESTAURANT_CONFIG.currency}</span></span>
-                        <button onclick="addToCart(${item.id})" class="bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 text-white text-sm font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 active:scale-95">
-                            <i class="fa-solid fa-plus text-xs"></i> أضف للسلة
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderCategoryTabs() {
-            const container = document.getElementById('category-tabs');
-            container.innerHTML = CATEGORIES.map(cat => {
-                const isActive = activeCategory === cat.id;
-                return `
-                    <button 
-                        onclick="selectCategory('${cat.id}')"
-                        class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all border ${
-                            isActive 
-                            ? 'bg-zinc-900 text-amber-400 border-zinc-900 shadow-md scale-[1.02]' 
-                            : 'bg-white text-zinc-700 border-stone-200 hover:border-amber-400 hover:text-amber-600'
-                        }"
-                    >
-                        <i class="fa-solid ${cat.icon} text-xs"></i>
-                        <span>${cat.name}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderMenu() {
-            const container = document.getElementById('menu-container');
-            const emptyState = document.getElementById('empty-state');
-
-            // تصفية الأصناف بناءً على القسم والبحث
-            const query = searchQuery.trim().toLowerCase();
-            const filteredItems = MENU_ITEMS.filter(item => {
-                const matchesCat = activeCategory === 'all' || item.category === activeCategory;
-                const matchesSearch = !query || item.name.toLowerCase().includes(query) || (item.desc && item.desc.toLowerCase().includes(query));
-                return matchesCat && matchesSearch;
-            });
-
-            if (filteredItems.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            // تجميع الأصناف حسب القسم لعرضها بشكل منظم
-            const grouped = {};
-            CATEGORIES.forEach(cat => {
-                if (cat.id === 'all') return;
-                const items = filteredItems.filter(i => i.category === cat.id);
-                if (items.length > 0) {
-                    grouped[cat.id] = { info: cat, items };
-                }
-            });
-
-            container.innerHTML = Object.values(grouped).map(group => `
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3 pb-2 border-b-2 border-amber-500/30">
-                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                            <i class="fa-solid ${group.info.icon}"></i>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-black text-zinc-900">${group.info.name}</h3>
-                        <span class="text-xs font-bold bg-stone-200 text-zinc-600 px-2.5 py-0.5 rounded-full">${group.items.length}</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                        ${group.items.map(item => `
-                            <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:shadow-md hover:border-amber-400/60 transition-all flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                                        <h4 class="text-base sm:text-lg font-extrabold text-zinc-900 leading-snug">${item.name}</h4>
-                                        ${item.badge ? `<span class="shrink-0 bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded-full">${item.badge}</span>` : ''}
-                                    </div>
-                                    <p class="text-xs sm:text-sm text-zinc-500 leading-relaxed mb-4">${item.desc}</p>
-                                </div>
-                                <div class="flex items-center justify-between pt-3 border-t border-stone-100 mt-auto">
-                                    <div class="text-lg font-black text-zinc-900">
-                                        ${item.price} <span class="text-xs font-bold text-orange-600">${RESTAURANT_CONFIG.currency}</span>
-                                    </div>
-                                    <button onclick="addToCart(${item.id})" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition-all active:scale-95">
-                                        <i class="fa-solid fa-plus text-xs"></i>
-                                        <span>أضف للسلة</span>
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==================== FILTER & SEARCH ACTIONS ====================
-
-        function selectCategory(catId) {
-            activeCategory = catId;
-            renderCategoryTabs();
-            renderMenu();
-        }
-
-        function resetFilters() {
-            activeCategory = 'all';
-            searchQuery = '';
-            document.getElementById('search-input').value = '';
-            document.getElementById('clear-search').classList.add('hidden');
-            renderCategoryTabs();
-            renderMenu();
-        }
-
-        const searchInput = document.getElementById('search-input');
-        const clearSearchBtn = document.getElementById('clear-search');
-
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            if (searchQuery.length > 0) {
-                clearSearchBtn.classList.remove('hidden');
-            } else {
-                clearSearchBtn.classList.add('hidden');
-            }
-            renderMenu();
-        });
-
-        clearSearchBtn.addEventListener('click', () => {
-            searchQuery = '';
-            searchInput.value = '';
-            clearSearchBtn.classList.add('hidden');
-            renderMenu();
-        });
-
-        // ==================== CART LOGIC ====================
-
-        function saveCart() {
-            try {
-                localStorage.setItem('bab_rizq_cart', JSON.stringify(cart));
-            } catch (e) {}
-        }
-
-        function addToCart(itemId) {
-            const item = MENU_ITEMS.find(i => i.id === itemId);
-            if (!item) return;
-
-            const existing = cart.find(c => c.id === itemId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-            }
-
-            saveCart();
-            updateCartUI();
-            showToast(`تمت إضافة "${item.name}" للسلة`);
-        }
-
-        function updateQuantity(itemId, delta) {
-            const index = cart.findIndex(c => c.id === itemId);
-            if (index === -1) return;
-
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-
-            saveCart();
-            updateCartUI();
-        }
-
-        function removeFromCart(itemId) {
-            cart = cart.filter(c => c.id !== itemId);
-            saveCart();
-            updateCartUI();
-        }
-
-        function clearCart() {
-            cart = [];
-            saveCart();
-            updateCartUI();
-            showToast('تم إفراغ السلة', 'info');
-        }
-
-        function updateCartUI() {
-            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-            document.getElementById('cart-count-badge').textContent = totalItems;
-            document.getElementById('drawer-item-count').textContent = totalItems;
-            document.getElementById('floating-cart-total').textContent = `${totalPrice} ${RESTAURANT_CONFIG.currency}`;
-            document.getElementById('cart-total-price').textContent = `${totalPrice} ${RESTAURANT_CONFIG.currency}`;
-
-            const listEl = document.getElementById('cart-items-list');
-            const emptyEl = document.getElementById('cart-empty-state');
-            const formEl = document.getElementById('checkout-form');
-            const footerEl = document.getElementById('cart-footer');
-
-            if (cart.length === 0) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                formEl.classList.add('hidden');
-                footerEl.classList.add('hidden');
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            formEl.classList.remove('hidden');
-            footerEl.classList.remove('hidden');
-
-            listEl.innerHTML = cart.map(item => `
-                <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between gap-3">
-                    <div class="flex-1 min-w-0">
-                        <h4 class="font-bold text-sm text-zinc-900 truncate">${item.name}</h4>
-                        <p class="text-xs font-bold text-orange-600 mt-0.5">${item.price * item.qty} ${RESTAURANT_CONFIG.currency}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <div class="flex items-center bg-stone-100 rounded-xl p-1 gap-1">
-                            <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white hover:bg-amber-400 text-zinc-800 font-bold flex items-center justify-center shadow-sm transition-colors">
-                                <i class="fa-solid fa-plus text-xs"></i>
-                            </button>
-                            <span class="w-7 text-center text-sm font-extrabold text-zinc-900">${item.qty}</span>
-                            <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white hover:bg-red-100 hover:text-red-600 text-zinc-800 font-bold flex items-center justify-center shadow-sm transition-colors">
-                                <i class="fa-solid fa-minus text-xs"></i>
-                            </button>
-                        </div>
-                        <button onclick="removeFromCart(${item.id})" class="text-zinc-400 hover:text-red-600 p-1.5 transition-colors" title="حذف">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==================== DRAWER CONTROLS ====================
-        const cartDrawer = document.getElementById('cart-drawer');
-        const cartBackdrop = document.getElementById('cart-backdrop');
-
-        function openCart() {
-            cartBackdrop.classList.remove('hidden');
-            setTimeout(() => {
-                cartBackdrop.classList.remove('opacity-0');
-                cartDrawer.classList.remove('-translate-x-full');
-            }, 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeCart() {
-            cartBackdrop.classList.add('opacity-0');
-            cartDrawer.classList.add('-translate-x-full');
-            setTimeout(() => {
-                cartBackdrop.classList.add('hidden');
-            }, 300);
-            document.body.style.overflow = '';
-        }
-
-        document.getElementById('open-cart-btn').addEventListener('click', openCart);
-
-        // ==================== WHATSAPP ORDER ====================
-        function sendWhatsAppOrder() {
-            if (cart.length === 0) return;
-
-            const name = document.getElementById('cust-name').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            const address = document.getElementById('cust-address').value.trim();
-            const notes = document.getElementById('cust-notes').value.trim();
-
-            if (!name || !phone || !address) {
-                showToast('من فضلك اكتب الاسم ورقم الهاتف والعنوان', 'error');
-                document.getElementById(!name ? 'cust-name' : !phone ? 'cust-phone' : 'cust-address').focus();
-                return;
-            }
-
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-            let message = `🍽️ *طلب جديد من مطعم ${RESTAURANT_CONFIG.name}*\n`;
-            message += `━━━━━━━━━━━━━━━━\n`;
-            cart.forEach((item, index) => {
-                message += `${index + 1}. *${item.name}* × ${item.qty} = ${item.price * item.qty} ${RESTAURANT_CONFIG.currency}\n`;
-            });
-            message += `━━━━━━━━━━━━━━━━\n`;
-            message += `💰 *الإجمالي:* ${totalPrice} ${RESTAURANT_CONFIG.currency} (بدون التوصيل)\n\n`;
-            message += `👤 *بيانات العميل:*\n`;
-            message += `• الاسم: ${name}\n`;
-            message += `• الهاتف: ${phone}\n`;
-            message += `• العنوان: ${address}\n`;
-            if (notes) {
-                message += `• ملاحظات: ${notes}\n`;
-            }
-
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encodedMessage}`;
-            window.open(whatsappUrl, '_blank');
-        }
-
-        // ==================== TOAST NOTIFICATION ====================
-        function showToast(text, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const bgColor = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-zinc-800' : 'bg-zinc-900 border-r-4 border-amber-500';
-            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-amber-400';
-
-            toast.className = `${bgColor} text-white text-sm font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 toast-enter pointer-events-auto`;
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${text}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(10px)';
-                toast.style.transition = 'all 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 2500);
-        }
-
-        // ==================== INITIALIZE ====================
-        renderSpecials();
-        renderCategoryTabs();
-        renderMenu();
-        updateCartUI();
-    </script>
-</body>
-</html>
+<script>
+(() => {
+  const TABLE_COUNT = 50;
+  const WHATSAPP_PHONE = '201000828751'; // 01000828751 بالصيغة الدولية
+  const STORE_ADDRESS = 'حدائق أكتوبر - النخيل 2 - سنتر زيرو وان';
+
+  const orderTypeInputs = document.querySelectorAll('input[name="orderType"]');
+  const deliveryFields = document.getElementById('delivery-fields');
+  const dineinFields = document.getElementById('dinein-fields');
+  const addressInput = document.getElementById('customer-address');
+  const tableSelect = document.getElementById('table-number');
+  const errorBox = document.getElementById('order-error');
+
+  // 1) توليد أرقام الطاولات من 1 إلى 50 تلقائياً
+  if (tableSelect && tableSelect.options.length <= 1) {
+    for (let i = 1; i <= TABLE_COUNT; i++) {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = `طاولة ${i}`;
+      tableSelect.appendChild(option);
+    }
+  }
+
+  function getSelectedOrderType() {
+    const checked = document.querySelector('input[name="orderType"]:checked');
+    return checked ? checked.value : 'دليفري';
+  }
+
+  function showError(message, focusEl) {
+    if (errorBox) {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+    if (focusEl && typeof focusEl.focus === 'function') {
+      focusEl.focus();
+    }
+  }
+
+  function clearError() {
+    if (!errorBox) return;
+    errorBox.textContent = '';
+    errorBox.style.display = 'none';
+  }
+
+  // 2) إظهار الحقول المناسبة حسب نوع الطلب
+  function syncOrderFields() {
+    const type = getSelectedOrderType();
+    if (deliveryFields) {
+      deliveryFields.style.display = type === 'دليفري' ? 'block' : 'none';
+    }
+    if (dineinFields) {
+      dineinFields.style.display = type === 'جلوس بالمحل' ? 'block' : 'none';
+    }
+    clearError();
+  }
+
+  orderTypeInputs.forEach((input) => input.addEventListener('change', syncOrderFields));
+  if (tableSelect) tableSelect.addEventListener('change', clearError);
+  if (addressInput) addressInput.addEventListener('input', clearError);
+
+  syncOrderFields();
+
+  // 3) التحقق وبناء رابط واتساب
+  function buildWhatsAppOrderText(itemsSummary, totalPrice, phoneNumber = WHATSAPP_PHONE) {
+    const cleanPhone = String(phoneNumber || WHATSAPP_PHONE).replace(/\D/g, '') || WHATSAPP_PHONE;
+    const type = getSelectedOrderType();
+    const address = addressInput ? addressInput.value.trim() : '';
+    const tableNo = tableSelect ? tableSelect.value : '';
+
+    let extraLine = '';
+
+    if (type === 'دليفري') {
+      if (!address) {
+        showError('من فضلك اكتب العنوان بالتفصيل قبل إرسال طلب الدليفري.', addressInput);
+        return null;
+      }
+      extraLine = `\nعنوان العميل: ${address}`;
+    } else if (type === 'جلوس بالمحل') {
+      if (!tableNo) {
+        showError('من فضلك اختر رقم الطاولة (من 1 إلى 50) قبل إرسال الطلب.', tableSelect);
+        return null;
+      }
+      extraLine = `\nرقم الطاولة: طاولة ${tableNo}`;
+    } else {
+      extraLine = `\nفرع الاستلام: ${STORE_ADDRESS}`;
+    }
+
+    clearError();
+    const text =
+      `طلب جديد - باب رزق\n` +
+      `النوع: ${type}${extraLine}\n` +
+      `عنوان المحل: ${STORE_ADDRESS}\n` +
+      `الأصناف:\n${itemsSummary}\n` +
+      `الإجمالي: ${totalPrice}`;
+
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+  }
+
+  window.BAB_RIZQ_CONFIG = {
+    phone: WHATSAPP_PHONE,
+    storeAddress: STORE_ADDRESS,
+    tableCount: TABLE_COUNT,
+  };
+  window.buildWhatsAppOrderText = buildWhatsAppOrderText;
+
+  // ربط تلقائي بزر الإرسال إن وُجدت دالة تجميع السلة
+  const checkoutBtn = document.getElementById('whatsapp-checkout-btn');
+  if (checkoutBtn && typeof window.getCartCheckoutPayload === 'function') {
+    checkoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const { itemsSummary, totalPrice, phoneNumber } = window.getCartCheckoutPayload();
+      const url = buildWhatsAppOrderText(itemsSummary, totalPrice, phoneNumber || WHATSAPP_PHONE);
+      if (url) window.open(url, '_blank');
+    });
+  }
+})();
+</script>
