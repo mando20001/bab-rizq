@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -31,6 +30,7 @@
     }
     header h1 { font-size: 2rem; color: var(--accent); letter-spacing: 0.5px; }
     header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .store-address { color: var(--accent); font-size: 0.9rem; margin-top: 6px; font-weight: 600; }
     .controls {
       max-width: 1100px;
       margin: 18px auto 0;
@@ -55,7 +55,9 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
+      scrollbar-width: none;
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab {
       background: var(--surface);
       color: var(--muted);
@@ -91,8 +93,16 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .card-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+    }
     .card h3 { font-size: 1.05rem; }
-    .card .desc { font-size: 0.85rem; color: var(--muted); }
+    .card .desc { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -116,6 +126,7 @@
       background: var(--surface-2);
       border-top: 1px solid var(--border);
       padding: 12px 18px;
+      padding-inline-end: 68px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -215,6 +226,7 @@
   <header>
     <h1>باب رزق</h1>
     <p>كريبات • برجر وحواوشي • مشويات • وجبات • مكرونات • كبدة وسجق</p>
+    <p class="store-address" id="storeAddressText"></p>
   </header>
 
   <div class="controls">
@@ -289,110 +301,110 @@
       const STORE_ADDRESS = "حدائق أكتوبر - النخيل 2 - سنتر زيرو وان";
       const TABLE_COUNT = 50;
 
-      // يمكنك تعديل الأسعار (0 يعني لم يتم تحديد السعر بعد)
+      // عدّل price للأرقام المطلوبة، وأضف image: "images/اسم-الصورة.jpg" لأي صنف
       const MENU = [
         {
           category: "كريبات البطاطس والجبن",
           items: [
-            { id: "c-potato", name: "كريب بطاطس", price: 0 },
-            { id: "c-cheese", name: "كريب مكس جبن", price: 0 }
+            { id: "c-potato", name: "كريب بطاطس", price: 0, image: "" },
+            { id: "c-cheese", name: "كريب مكس جبن", price: 0, image: "" }
           ]
         },
         {
           category: "كريبات الفراخ",
           items: [
-            { id: "c-chicken", name: "كريب فراخ", price: 0 },
-            { id: "c-pane", name: "كريب فراخ بانيه", price: 0 },
-            { id: "c-strips", name: "كريب استربس أطياب", price: 0 },
-            { id: "c-zinger", name: "كريب زنجر فريش", price: 0 },
-            { id: "c-crispy", name: "كريب كرسبي فريش", price: 0 },
-            { id: "c-shawarma", name: "كريب شاورما جريل", price: 0 },
-            { id: "c-shish", name: "كريب شيش طاووق", price: 0 },
-            { id: "c-fajita", name: "كريب فاهيتا فراخ", price: 0 }
+            { id: "c-chicken", name: "كريب فراخ", price: 0, image: "" },
+            { id: "c-pane", name: "كريب فراخ بانيه", price: 0, image: "" },
+            { id: "c-strips", name: "كريب استربس أطياب", price: 0, image: "" },
+            { id: "c-zinger", name: "كريب زنجر فريش", price: 0, image: "" },
+            { id: "c-crispy", name: "كريب كرسبي فريش", price: 0, image: "" },
+            { id: "c-shawarma", name: "كريب شاورما جريل", price: 0, image: "" },
+            { id: "c-shish", name: "كريب شيش طاووق", price: 0, image: "" },
+            { id: "c-fajita", name: "كريب فاهيتا فراخ", price: 0, image: "" }
           ]
         },
         {
           category: "كريبات اللحوم",
           items: [
-            { id: "c-kofta", name: "كريب كفتة", price: 0 },
-            { id: "c-sausage", name: "كريب سوسيس", price: 0 },
-            { id: "c-burger", name: "كريب برجر", price: 0 },
-            { id: "c-sogok", name: "كريب سجق", price: 0 }
+            { id: "c-kofta", name: "كريب كفتة", price: 0, image: "" },
+            { id: "c-sausage", name: "كريب سوسيس", price: 0, image: "" },
+            { id: "c-burger", name: "كريب برجر", price: 0, image: "" },
+            { id: "c-sogok", name: "كريب سجق", price: 0, image: "" }
           ]
         },
         {
           category: "كريبات الميكس والمخصوص",
           items: [
-            { id: "c-mix", name: "كريب ميكس", price: 0 },
-            { id: "c-antibiotic", name: "كريب أنتبايوتك", desc: "فراخ كرسبي – تركي – استيكس – شيدر", price: 0 },
-            { id: "c-bio", name: "كريب بيو", desc: "قطع كرسبي – كفتة – سلامي – شيدر – كوردن بلو", price: 0 },
-            { id: "c-monky", name: "كريب Monky", desc: "استربس أطياب – كفتة – سلامي – شيدر", price: 0 }
+            { id: "c-mix", name: "كريب ميكس", price: 0, image: "" },
+            { id: "c-antibiotic", name: "كريب أنتبايوتك", desc: "فراخ كرسبي – تركي – استيكس – شيدر", price: 0, image: "" },
+            { id: "c-bio", name: "كريب بيو", desc: "قطع كرسبي – كفتة – سلامي – شيدر – كوردن بلو", price: 0, image: "" },
+            { id: "c-monky", name: "كريب Monky", desc: "استربس أطياب – كفتة – سلامي – شيدر", price: 0, image: "" }
           ]
         },
         {
           category: "البرجر والحواوشي",
           items: [
-            { id: "b-plain", name: "برجر ساده", price: 0 },
-            { id: "b-cheese", name: "برجر جبنه", price: 0 },
-            { id: "h-plain", name: "حواوشي ساده", price: 0 },
-            { id: "h-cheese", name: "حواوشي جبنه", price: 0 },
-            { id: "h-special", name: "حواوشي مخصوص", price: 0 }
+            { id: "b-plain", name: "برجر ساده", price: 0, image: "" },
+            { id: "b-cheese", name: "برجر جبنه", price: 0, image: "" },
+            { id: "h-plain", name: "حواوشي ساده", price: 0, image: "" },
+            { id: "h-cheese", name: "حواوشي جبنه", price: 0, image: "" },
+            { id: "h-special", name: "حواوشي مخصوص", price: 0, image: "" }
           ]
         },
         {
           category: "المشويات",
           items: [
-            { id: "g-shish", name: "فراخ شيش", price: 0 },
-            { id: "g-kofta", name: "كفته", price: 0 },
-            { id: "g-tarb", name: "طرب", price: 0 }
+            { id: "g-shish", name: "فراخ شيش", price: 0, image: "" },
+            { id: "g-kofta", name: "كفته", price: 0, image: "" },
+            { id: "g-tarb", name: "طرب", price: 0, image: "" }
           ]
         },
         {
           category: "الوجبات",
           items: [
-            { id: "m-chicken", name: "وجبه فراخ ربع", price: 0 },
-            { id: "m-kofta", name: "وجبه كفته ربع", price: 0 }
+            { id: "m-chicken", name: "وجبه فراخ ربع", price: 0, image: "" },
+            { id: "m-kofta", name: "وجبه كفته ربع", price: 0, image: "" }
           ]
         },
         {
           category: "المكرونات",
           items: [
-            { id: "p-liver", name: "مكرونه بالكبده", price: 0 },
-            { id: "p-sogok", name: "مكرونه بالسجق", price: 0 },
-            { id: "p-plain", name: "مكرونه ساده", price: 0 },
-            { id: "p-meat", name: "مكرونه باللحمه المفرومه", price: 0 }
+            { id: "p-liver", name: "مكرونه بالكبده", price: 0, image: "" },
+            { id: "p-sogok", name: "مكرونه بالسجق", price: 0, image: "" },
+            { id: "p-plain", name: "مكرونه ساده", price: 0, image: "" },
+            { id: "p-meat", name: "مكرونه باللحمه المفرومه", price: 0, image: "" }
           ]
         },
         {
           category: "الكبدة والسجق",
           items: [
-            { id: "l-mix", name: "كبده وسجق", price: 0 },
-            { id: "l-baladi", name: "كبده عيش بلدي", price: 0 },
-            { id: "l-fino", name: "كبده عيش فينو", price: 0 },
-            { id: "s-baladi", name: "سجق عيش بلدي", price: 0 },
-            { id: "s-fino", name: "سجق عيش فينو", price: 0 }
+            { id: "l-mix", name: "كبده وسجق", price: 0, image: "" },
+            { id: "l-baladi", name: "كبده عيش بلدي", price: 0, image: "" },
+            { id: "l-fino", name: "كبده عيش فينو", price: 0, image: "" },
+            { id: "s-baladi", name: "سجق عيش بلدي", price: 0, image: "" },
+            { id: "s-fino", name: "سجق عيش فينو", price: 0, image: "" }
           ]
         },
         {
           category: "بطاطسيكو",
           items: [
-            { id: "pt-moz", name: "بطاطس جبنه موتزاريلا", price: 0 },
-            { id: "pt-ketchup", name: "بطاطس كاتشب", price: 0 },
-            { id: "pt-km", name: "بطاطس كاتشب ومايونيز", price: 0 },
-            { id: "pt-roomy", name: "بطاطس بالجبنه الرومي", price: 0 }
+            { id: "pt-moz", name: "بطاطس جبنه موتزاريلا", price: 0, image: "" },
+            { id: "pt-ketchup", name: "بطاطس كاتشب", price: 0, image: "" },
+            { id: "pt-km", name: "بطاطس كاتشب ومايونيز", price: 0, image: "" },
+            { id: "pt-roomy", name: "بطاطس بالجبنه الرومي", price: 0, image: "" }
           ]
         },
         {
           category: "الإضافات والمشروبات",
           items: [
-            { id: "a-salad", name: "سلطه خضره", price: 0 },
-            { id: "a-tahina", name: "طحينه", price: 0 },
-            { id: "a-bread", name: "عيش", price: 0 },
-            { id: "a-toum", name: "توميه", price: 0 },
-            { id: "d-water-sm", name: "مياه معدنيه صغيره", price: 0 },
-            { id: "d-water-lg", name: "مياه معدنيه كبيره", price: 0 },
-            { id: "d-pepsi", name: "كانز بيبسي", price: 0 },
-            { id: "d-7up", name: "كانز سيفن", price: 0 }
+            { id: "a-salad", name: "سلطه خضره", price: 0, image: "" },
+            { id: "a-tahina", name: "طحينه", price: 0, image: "" },
+            { id: "a-bread", name: "عيش", price: 0, image: "" },
+            { id: "a-toum", name: "توميه", price: 0, image: "" },
+            { id: "d-water-sm", name: "مياه معدنيه صغيره", price: 0, image: "" },
+            { id: "d-water-lg", name: "مياه معدنيه كبيره", price: 0, image: "" },
+            { id: "d-pepsi", name: "كانز بيبسي", price: 0, image: "" },
+            { id: "d-7up", name: "كانز سيفن", price: 0, image: "" }
           ]
         }
       ];
@@ -401,6 +413,7 @@
       let searchQuery = "";
       const cart = {};
 
+      const storeAddressEl = document.getElementById("storeAddressText");
       const tabsEl = document.getElementById("tabs");
       const menuContainer = document.getElementById("menuContainer");
       const searchInput = document.getElementById("searchInput");
@@ -411,6 +424,10 @@
       const tableNumberEl = document.getElementById("tableNumber");
       const orderErrorEl = document.getElementById("orderError");
 
+      if (storeAddressEl) {
+        storeAddressEl.textContent = `العنوان: ${STORE_ADDRESS}`;
+      }
+
       function escapeHtml(value) {
         return String(value)
           .replace(/&/g, "&amp;")
@@ -418,6 +435,12 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function isSafeImageSrc(src) {
+        if (!src || typeof src !== "string") return false;
+        const trimmed = src.trim();
+        return /^(https?:\/\/|\.?\/?images\/|[a-zA-Z0-9_-]+\/)/i.test(trimmed) && !trimmed.startsWith("javascript:");
       }
 
       // توليد أرقام الطاولات من 1 إلى 50
@@ -491,169 +514,15 @@
           <section class="category-section">
             <h2 class="category-title">${escapeHtml(sec.category)}</h2>
             <div class="grid">
-              ${sec.items.map(it => `
-                <div class="card">
-                  <div>
-                    <h3>${escapeHtml(it.name)}</h3>
-                    ${it.desc ? `<p class="desc">${escapeHtml(it.desc)}</p>` : ""}
-                  </div>
-                  <div class="card-footer">
-                    <span class="price">${it.price > 0 ? `${escapeHtml(it.price)} ج.م` : "حسب المنيو"}</span>
-                    <button type="button" class="add-btn" data-add-id="${escapeHtml(it.id)}">+ أضف</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          </section>
-        `).join("");
-
-        menuContainer.querySelectorAll("[data-add-id]").forEach(btn => {
-          btn.addEventListener("click", () => addToCart(btn.dataset.addId));
-        });
-      }
-
-      function findItem(id) {
-        for (const sec of MENU) {
-          const found = sec.items.find(i => i.id === id);
-          if (found) return found;
-        }
-        return null;
-      }
-
-      function addToCart(id) {
-        const item = findItem(id);
-        if (!item) return;
-        if (!cart[id]) cart[id] = { item, qty: 0 };
-        cart[id].qty += 1;
-        updateCartBar();
-      }
-
-      function changeQty(id, delta) {
-        if (!cart[id]) return;
-        cart[id].qty += delta;
-        if (cart[id].qty <= 0) delete cart[id];
-        updateCartBar();
-        renderCartModal();
-      }
-
-      function updateCartBar() {
-        const entries = Object.values(cart);
-        const count = entries.reduce((sum, e) => sum + e.qty, 0);
-        const total = entries.reduce((sum, e) => sum + e.qty * (e.item.price || 0), 0);
-        const countEl = document.getElementById("cartCount");
-        const totalEl = document.getElementById("cartTotal");
-        if (countEl) countEl.textContent = `${count} أصناف`;
-        if (totalEl) totalEl.textContent = `الإجمالي: ${total} ج.م`;
-      }
-
-      function renderCartModal() {
-        const entries = Object.values(cart);
-        const container = document.getElementById("cartItems");
-        if (!container) return;
-        if (!entries.length) {
-          container.innerHTML = `<p style="color:var(--muted);padding:12px 0;">السلة فارغة.</p>`;
-          return;
-        }
-        container.innerHTML = entries.map(({ item, qty }) => `
-          <div class="cart-item">
-            <div>
-              <strong>${escapeHtml(item.name)}</strong>
-              <div style="font-size:0.85rem;color:var(--muted)">${item.price > 0 ? `${escapeHtml(item.price * qty)} ج.م` : "حسب المنيو"}</div>
-            </div>
-            <div class="qty-controls">
-              <button type="button" data-qty-id="${escapeHtml(item.id)}" data-delta="-1">-</button>
-              <span>${qty}</span>
-              <button type="button" data-qty-id="${escapeHtml(item.id)}" data-delta="1">+</button>
-            </div>
-          </div>
-        `).join("");
-
-        container.querySelectorAll("[data-qty-id]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            changeQty(btn.dataset.qtyId, Number(btn.dataset.delta));
-          });
-        });
-      }
-
-      document.querySelectorAll('input[name="orderType"]').forEach(radio => {
-        radio.addEventListener("change", syncOrderTypeFields);
-      });
-      if (customerAddressEl) customerAddressEl.addEventListener("input", clearError);
-      if (tableNumberEl) tableNumberEl.addEventListener("change", clearError);
-
-      const openCartBtn = document.getElementById("openCartBtn");
-      const closeCartBtn = document.getElementById("closeCartBtn");
-      const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
-
-      if (openCartBtn) {
-        openCartBtn.addEventListener("click", () => {
-          clearError();
-          renderCartModal();
-          cartModal.classList.add("open");
-        });
-      }
-      if (closeCartBtn) {
-        closeCartBtn.addEventListener("click", () => cartModal.classList.remove("open"));
-      }
-      if (cartModal) {
-        cartModal.addEventListener("click", (e) => {
-          if (e.target === cartModal) cartModal.classList.remove("open");
-        });
-      }
-      if (searchInput) {
-        searchInput.addEventListener("input", e => {
-          searchQuery = e.target.value;
-          renderMenu();
-        });
-      }
-
-      if (sendWhatsappBtn) {
-        sendWhatsappBtn.addEventListener("click", () => {
-          const entries = Object.values(cart);
-          if (!entries.length) return showError("أضف أصنافاً إلى السلة أولاً.");
-
-          const name = (document.getElementById("customerName")?.value || "").trim();
-          const orderType = getOrderType();
-          const address = (customerAddressEl?.value || "").trim();
-          const tableNumber = tableNumberEl?.value || "";
-
-          if (orderType === "دليفري" && !address) {
-            return showError("من فضلك اكتب العنوان ورقم الهاتف لإتمام طلب الدليفري.", customerAddressEl);
-          }
-          if (orderType === "جلوس بالمحل" && !tableNumber) {
-            return showError("من فضلك اختر رقم الطاولة (من 1 إلى 50) قبل إرسال الطلب.", tableNumberEl);
-          }
-
-          clearError();
-          const total = entries.reduce((sum, e) => sum + e.qty * (e.item.price || 0), 0);
-          const lines = [
-            "طلب جديد - مطعم باب رزق",
-            `العنوان: ${STORE_ADDRESS}`,
-            `نوع الطلب: ${orderType}`,
-            "-------------------"
-          ];
-
-          entries.forEach(({ item, qty }) => {
-            const linePrice = item.price > 0 ? ` (${item.price * qty} ج.م)` : "";
-            lines.push(`• ${item.name} × ${qty}${linePrice}`);
-          });
-
-          lines.push("-------------------");
-          lines.push(`الإجمالي: ${total > 0 ? `${total} ج.م` : "حسب المنيو"}`);
-          if (name) lines.push(`الاسم: ${name}`);
-          if (orderType === "دليفري") lines.push(`العنوان/الموبايل: ${address}`);
-          if (orderType === "جلوس بالمحل") lines.push(`رقم الطاولة: طاولة ${tableNumber}`);
-
-          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-          window.open(url, "_blank", "noopener,noreferrer");
-        });
-      }
-
-      syncOrderTypeFields();
-      renderTabs();
-      renderMenu();
-      updateCartBar();
-    })();
-  </script>
-</body>
-</html>
+              ${sec.items.map(it => {
+                const imgHtml = isSafeImageSrc(it.image)
+                  ? `<img class="card-img" src="${escapeHtml(it.image.trim())}" alt="${escapeHtml(it.name)}" loading="lazy" />`
+                  : "";
+                return `
+                  <div class="card">
+                    <div>
+                      ${imgHtml}
+                      <h3>${escapeHtml(it.name)}</h3>${it.desc ? `<p class="desc">${escapeHtml(it.desc)}</p>` : ""}
+                    </div>
+                    <div class="card-footer">
+                      <span class="price">${it.price > 0 ? `${escapeHtml(it.price)} ج.م` : "حسب المني
